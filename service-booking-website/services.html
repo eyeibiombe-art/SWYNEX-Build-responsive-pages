@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,23 +62,40 @@
                 <h2>Complete Your Booking</h2>
                 <p id="selected-service"></p>
 
-                <label for="booking-slot">Available time</label>
+                <form id="booking-form">
+                    <label for="customer-name">Full name</label>
+                    <input
+                        type="text"
+                        id="customer-name"
+                        placeholder="Enter your full name"
+                        required
+                    >
 
-                <select id="booking-slot" required>
-                    <option value="">Choose a time</option>
-                </select>
+                    <label for="customer-email">Email address</label>
+                    <input
+                        type="email"
+                        id="customer-email"
+                        placeholder="Enter your email"
+                        required
+                    >
 
-                <div class="booking-actions">
-                    <button type="button" id="cancel-booking" class="secondary-button">
-                        Cancel
-                    </button>
+                    <label for="booking-slot">Available time</label>
+                    <select id="booking-slot" required>
+                        <option value="">Choose a time</option>
+                    </select>
 
-                    <button type="button" id="confirm-booking" class="primary-button">
-                        Confirm Booking
-                    </button>
-                </div>
+                    <div class="booking-actions">
+                        <button type="button" id="cancel-booking" class="secondary-button">
+                            Cancel
+                        </button>
 
-                <p id="booking-message" role="status"></p>
+                        <button type="submit" id="confirm-booking" class="primary-button">
+                            Confirm Booking
+                        </button>
+                    </div>
+                </form>
+
+                <p id="booking-message" role="status" aria-live="polite"></p>
             </div>
         </dialog>
     </main>

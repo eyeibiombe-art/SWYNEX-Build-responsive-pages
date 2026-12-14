@@ -1,3 +1,4 @@
+
 let allServices = [];
 let selectedService = null;
 
@@ -56,9 +57,7 @@ async function loadServices() {
             service => !validateService(service)
         );
 
-        allServices = records.filter(
-            service => validateService(service)
-        );
+        allServices = records.filter(validateService);
 
         if (invalidServices.length > 0) {
             console.warn("Invalid service records:", invalidServices);
@@ -153,12 +152,14 @@ function openBooking(serviceId) {
     const dialog = document.getElementById("booking-dialog");
     const selectedServiceText = document.getElementById("selected-service");
     const bookingSlot = document.getElementById("booking-slot");
+    const bookingForm = document.getElementById("booking-form");
     const bookingMessage = document.getElementById("booking-message");
+    const confirmButton = document.getElementById("confirm-booking");
 
-    if (!(dialog instanceof HTMLDialogElement) ||
-        !(selectedServiceText instanceof HTMLElement) ||
-        !(bookingSlot instanceof HTMLSelectElement) ||
-        !(bookingMessage instanceof HTMLElement)) return;
+    if (!dialog || !selectedServiceText || !bookingSlot ||
+        !bookingForm || !bookingMessage || !confirmButton) return;
+
+    bookingForm.reset();
 
     selectedServiceText.textContent =
         `${selectedService.name} (${selectedService.service_id})`;
@@ -170,15 +171,22 @@ function openBooking(serviceId) {
     `;
 
     bookingMessage.textContent = "";
+    confirmButton.disabled = false;
+
     dialog.showModal();
 }
 
 function closeBooking() {
     const dialog = document.getElementById("booking-dialog");
+    const bookingForm = document.getElementById("booking-form");
     const bookingMessage = document.getElementById("booking-message");
 
     if (dialog instanceof HTMLDialogElement) {
         dialog.close();
+    }
+
+    if (bookingForm) {
+        bookingForm.reset();
     }
 
     if (bookingMessage) {
@@ -188,22 +196,48 @@ function closeBooking() {
     selectedService = null;
 }
 
-function confirmBooking() {
+function confirmBooking(event) {
+    event.preventDefault();
+
+    const customerName = document.getElementById("customer-name");
+    const customerEmail = document.getElementById("customer-email");
     const bookingSlot = document.getElementById("booking-slot");
     const bookingMessage = document.getElementById("booking-message");
+    const confirmButton = document.getElementById("confirm-booking");
 
-    if (!(bookingSlot instanceof HTMLSelectElement) ||
-        !(bookingMessage instanceof HTMLElement)) return;
+    if (!customerName || !customerEmail || !bookingSlot ||
+        !bookingMessage || !confirmButton) return;
 
-    if (!selectedService || !bookingSlot.value) {
+    if (!selectedService) {
+        bookingMessage.textContent = "Please select a service first.";
+        return;
+    }
+
+    if (!customerName.value.trim()) {
+        bookingMessage.textContent = "Please enter your name.";
+        customerName.focus();
+        return;
+    }
+
+    const email = customerEmail.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!emailPattern.test(email)) {
+        bookingMessage.textContent = "Please enter a valid email address.";
+        customerEmail.focus();
+        return;
+    }
+
+    if (!bookingSlot.value) {
         bookingMessage.textContent = "Please select an available time.";
+        bookingSlot.focus();
         return;
     }
 
     bookingMessage.textContent =
-        `Your practice booking for ${selectedService.name} at ${bookingSlot.value} has been confirmed!`;
+        `Booking confirmed! ${customerName.value.trim()}, your practice booking for ${selectedService.name} is scheduled for ${bookingSlot.value}. No real booking or payment has been made.`;
 
-    selectedService = null;
+    confirmButton.disabled = true;
 }
 
 const allServicesContainer = document.getElementById("all-services");
@@ -221,14 +255,14 @@ if (allServicesContainer) {
 }
 
 const cancelButton = document.getElementById("cancel-booking");
-const confirmButton = document.getElementById("confirm-booking");
+const bookingForm = document.getElementById("booking-form");
 
 if (cancelButton) {
     cancelButton.addEventListener("click", closeBooking);
 }
 
-if (confirmButton) {
-    confirmButton.addEventListener("click", confirmBooking);
+if (bookingForm) {
+    bookingForm.addEventListener("submit", confirmBooking);
 }
 
 loadServices();

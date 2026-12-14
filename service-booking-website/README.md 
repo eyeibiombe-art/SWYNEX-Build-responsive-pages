@@ -1,10 +1,11 @@
+
 # Servelle – Service Booking Website
 
 ## Project Overview
 
 Servelle is a responsive service-booking website developed as part of a web development internship project.
 
-The website allows users to explore available services, view service prices and durations, search for services, and simulate a booking.
+The website allows users to explore available services, view service prices and durations, search for services, and complete a simulated booking form.
 
 ## Features
 
@@ -13,6 +14,9 @@ The website allows users to explore available services, view service prices and 
 - Search services by name or service ID.
 - Displays the number of matching services.
 - Validates service records before displaying them.
+- Booking form for customer name and email address.
+- Available time selection based on the selected service.
+- Form validation for empty fields, spaces-only names and invalid email addresses.
 - Simulated booking confirmation.
 - Handles empty search results.
 
@@ -26,7 +30,7 @@ The website allows users to explore available services, view service prices and 
 ## Project Files
 
 - `index.html` – Homepage.
-- `services.html` – Services listing page.
+- `services.html` – Services listing page and booking form.
 - `style.css` – Website styling and responsive layout.
 - `script.js` – Data loading, validation, search and booking functionality.
 - `practice-data.csv` – Original practice dataset.
@@ -58,29 +62,65 @@ The website checks that:
 
 Invalid records are excluded from the displayed services.
 
+## Booking Form Implementation
+
+The booking form allows users to:
+
+1. Select a service from the services listing.
+2. Enter their full name.
+3. Enter their email address.
+4. Select the available time for the chosen service.
+5. Submit the form to receive a booking confirmation.
+
+The form validates required fields, rejects names containing only spaces, and checks that the email address follows the expected format.
+
+## Validation Tests
+
+The project includes tests for:
+
+- Searching for an existing service.
+- Clearing the search field.
+- Searching for a service with no matching results.
+- Rejecting a service record with a negative price.
+- Submitting the booking form with empty fields.
+- Rejecting an invalid email address.
+- Displaying a confirmation for valid booking details.
+- Rejecting a name containing only spaces.
+
+Test results are documented in `validation-template.csv`.
+
 ## How to Run
 
 1. Open the project folder in a code editor.
 2. Run the website using a local development server.
 3. Open `index.html` in the browser.
-4. Navigate to the services page to explore the available records.
+4. Navigate to the services page to explore the available records and test the booking form.
 
 The project uses JavaScript Fetch to load the CSV file, so it should be run through a local server rather than directly through a file URL.
 
-## Booking Limitation
+## Booking Limitations
 
-The booking feature is simulated. It does not store bookings in a database or process real payments.
+The booking feature is simulated.
 
-## Assumptions and Limitations
+- Bookings are not saved to a database.
+- No real appointments are created.
+- No payment processing is implemented.
+- Customer details are not sent to a server or stored permanently.
+- The available booking time is determined by the selected service's dataset record.
+
+## Assumptions and Decisions
 
 - Service names are retained as provided in the practice dataset.
 - The currency is not specified in the supplied dataset, so no currency symbol is assumed.
-- The available time slots are displayed exactly as supplied.
-- The project uses synthetic practice data and does not collect real customer information.
+- Available time slots are displayed exactly as supplied.
+- The selected service is carried into the booking form from the service listing.
+- No booking date was added because the supplied dataset does not contain date information.
+- The project uses synthetic practice data and does not use real customer records.
 
 ## Reproducibility
 
 The project can be tested using the supplied CSV files. The original dataset remains separate from the invalid test dataset.
+
 ## Project Evidence
 
 Screenshots documenting the website's functionality and validation tests are available here:
@@ -93,3 +133,7 @@ The evidence folder contains screenshots for:
 - TEST-02: Display all 24 services.
 - TEST-03: Search with no matching results.
 - TEST-04: Rejection of an invalid negative-price record.
+- TEST-05: Rejection of an empty booking form.
+- TEST-06: Rejection of an invalid email address.
+- TEST-07: Successful simulated booking confirmation.
+- TEST-08: Rejection of a spaces-only name.

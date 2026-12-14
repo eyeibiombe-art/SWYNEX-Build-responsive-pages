@@ -3,3 +3,7 @@ TEST-01,Search for Sample A,Matching services should appear,Matching services ap
 TEST-02,Clear search field,All 24 services should appear,All 24 services appeared and counter displayed 24,PASS,Screenshot TEST-02
 TEST-03,Search for XYZ999,No matching services should appear,No matching services found and counter displayed 0,PASS,Screenshot TEST-03
 TEST-04,Negative price (-100),Record should be rejected,Invalid record was rejected and not displayed,PASS,Screenshot TEST-04
+TEST-05,Submit booking with empty fields,Submission should be rejected,Submission was rejected,PASS,Task 2 empty form screenshot
+TEST-06,Submit booking with invalid email,Submission should be rejected,Invalid email was rejected with a validation message,PASS,Task 2 invalid email screenshot
+TEST-07,Submit booking with valid details,Confirmation should be displayed,Simulated booking confirmation was displayed,PASS,Task 2 successful booking screenshot
+TEST-08,Submit booking with spaces-only name,Submission should be rejected,Submission was rejected,PASS,Task 2 spaces-only name screenshot
