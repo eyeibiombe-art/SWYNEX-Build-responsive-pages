@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore available services, prices, durations and booking times on Servelle.">
+    <title>Our Services | Servelle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">servelle.</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html" aria-current="page">Services</a>
+            </div>
+
+            <a href="services.html" class="nav-button">Explore Services</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="services-hero">
+            <p class="eyebrow">OUR OFFERINGS</p>
+            <h1>Explore Our Services</h1>
+            <p>Find a service that fits your needs and schedule.</p>
+        </section>
+
+        <section class="all-services">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER</p>
+                    <h2>Available Services</h2>
+                </div>
+                <p>Explore all available options.</p>
+            </div>
+
+            <div class="search-container">
+                <label for="service-search">Find a service</label>
+                <input
+                    type="search"
+                    id="service-search"
+                    placeholder="Search by service name or ID..."
+                >
+            </div>
+
+            <p id="service-count" class="service-count"></p>
+
+            <div id="all-services" class="service-grid">
+                <p>Loading services...</p>
+            </div>
+        </section>
+
+        <dialog id="booking-dialog" class="booking-dialog">
+            <div class="booking-content">
+                <p class="eyebrow">BOOK A SERVICE</p>
+                <h2>Complete Your Booking</h2>
+                <p id="selected-service"></p>
+
+                <label for="booking-slot">Available time</label>
+
+                <select id="booking-slot" required>
+                    <option value="">Choose a time</option>
+                </select>
+
+                <div class="booking-actions">
+                    <button type="button" id="cancel-booking" class="secondary-button">
+                        Cancel
+                    </button>
+
+                    <button type="button" id="confirm-booking" class="primary-button">
+                        Confirm Booking
+                    </button>
+                </div>
+
+                <p id="booking-message" role="status"></p>
+            </div>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <a href="index.html" class="logo">SERVELLE</a>
+        <p>Services, beautifully simplified.</p>
+        <p>&copy; 2026 Servelle. Practice project.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

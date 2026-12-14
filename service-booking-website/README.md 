@@ -1,0 +1,95 @@
+# Servelle – Service Booking Website
+
+## Project Overview
+
+Servelle is a responsive service-booking website developed as part of a web development internship project.
+
+The website allows users to explore available services, view service prices and durations, search for services, and simulate a booking.
+
+## Features
+
+- Responsive homepage and services page.
+- Displays 24 service records from a CSV dataset.
+- Search services by name or service ID.
+- Displays the number of matching services.
+- Validates service records before displaying them.
+- Simulated booking confirmation.
+- Handles empty search results.
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- CSV
+
+## Project Files
+
+- `index.html` – Homepage.
+- `services.html` – Services listing page.
+- `style.css` – Website styling and responsive layout.
+- `script.js` – Data loading, validation, search and booking functionality.
+- `practice-data.csv` – Original practice dataset.
+- `invalid-test-data.csv` – Separate dataset for validation testing.
+- `validation-template.csv` – Test results record.
+- `evidence/` – Screenshots of testing and website functionality.
+
+## Dataset Information
+
+The original dataset contains 24 service records and five fields:
+
+- `service_id`
+- `name`
+- `duration_min`
+- `price`
+- `available_slot`
+
+The original dataset is preserved without changing its field names or values.
+
+## Data Validation
+
+The website checks that:
+
+- Service IDs are not empty.
+- Service names are not empty.
+- Available time slots are not empty.
+- Duration is a valid number greater than zero.
+- Price is a valid number greater than or equal to zero.
+
+Invalid records are excluded from the displayed services.
+
+## How to Run
+
+1. Open the project folder in a code editor.
+2. Run the website using a local development server.
+3. Open `index.html` in the browser.
+4. Navigate to the services page to explore the available records.
+
+The project uses JavaScript Fetch to load the CSV file, so it should be run through a local server rather than directly through a file URL.
+
+## Booking Limitation
+
+The booking feature is simulated. It does not store bookings in a database or process real payments.
+
+## Assumptions and Limitations
+
+- Service names are retained as provided in the practice dataset.
+- The currency is not specified in the supplied dataset, so no currency symbol is assumed.
+- The available time slots are displayed exactly as supplied.
+- The project uses synthetic practice data and does not collect real customer information.
+
+## Reproducibility
+
+The project can be tested using the supplied CSV files. The original dataset remains separate from the invalid test dataset.
+## Project Evidence
+
+Screenshots documenting the website's functionality and validation tests are available here:
+
+[View Servelle Evidence](https://drive.google.com/drive/folders/1UsVcneJCndaGyxkqHiz_bPi4M7I9lvGi)
+
+The evidence folder contains screenshots for:
+
+- TEST-01: Search for an existing service.
+- TEST-02: Display all 24 services.
+- TEST-03: Search with no matching results.
+- TEST-04: Rejection of an invalid negative-price record.

@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+TEST-01,Search for Sample A,Matching services should appear,Matching services appeared and counter updated,PASS,Screenshot TEST-01
+TEST-02,Clear search field,All 24 services should appear,All 24 services appeared and counter displayed 24,PASS,Screenshot TEST-02
+TEST-03,Search for XYZ999,No matching services should appear,No matching services found and counter displayed 0,PASS,Screenshot TEST-03
+TEST-04,Negative price (-100),Record should be rejected,Invalid record was rejected and not displayed,PASS,Screenshot TEST-04
